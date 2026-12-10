@@ -75,6 +75,14 @@ class CurriculoAI:
                 }
             )
 
+            dados["campos_concluidos"] = (
+                self.estado.etapas_concluidas()
+            )
+
+            dados["progresso"] = (
+                self.estado.calcular_progresso()
+            )
+
             return dados
 
         # Atualiza o estado com os dados extraídos.
@@ -117,6 +125,15 @@ class CurriculoAI:
         )
 
         dados["curriculo"] = self.obter_curriculo()
+
+        # Informações utilizadas pelo indicador de progresso.
+        dados["campos_concluidos"] = (
+            self.estado.etapas_concluidas()
+        )
+
+        dados["progresso"] = (
+            self.estado.calcular_progresso()
+        )
 
         return dados
 

@@ -323,99 +323,64 @@ function removerCarregando() {
    ATUALIZAR PROGRESSO
 ========================================= */
 
-function atualizarProgresso(
-    proximoCampo
-) {
-
-    let indiceAtual =
-        etapas.indexOf(proximoCampo);
+// Armazena as etapas efetivamente concluídas.
+let camposConcluidos = new Set();
 
 
-    /*
-     * Se a IA não informou um campo
-     * conhecido, não alteramos o progresso.
-     */
+function atualizarProgresso(proximoCampo, camposConfirmados = []) {
 
-    if (indiceAtual === -1) {
+    // Atualiza as etapas concluídas com base nos dados
+    // confirmados pelo backend.
+    camposConfirmados.forEach(campo => {
 
-        return;
+        if (etapas.includes(campo)) {
+            camposConcluidos.add(campo);
+        }
 
-    }
+    });
 
+    // A etapa atual é independente das concluídas.
+    const indiceAtual = etapas.indexOf(proximoCampo);
 
-    /*
-     * Tudo que estiver antes do campo
-     * atual é considerado concluído.
-     */
+    // Calcula o progresso somente pelas etapas concluídas.
+    const porcentagem = Math.round(
+        (camposConcluidos.size / etapas.length) * 100
+    );
 
-    const etapasConcluidas =
-        indiceAtual;
+    barraProgresso.style.width = `${porcentagem}%`;
+    numeroProgresso.textContent = `${porcentagem}%`;
 
+    document.querySelectorAll(".etapa").forEach((elemento, index) => {
 
-    const porcentagem =
-        Math.round(
-            (etapasConcluidas / etapas.length) * 100
+        const campo = etapas[index];
+
+        elemento.classList.remove(
+            "etapa-atual",
+            "etapa-concluida"
         );
 
+        if (camposConcluidos.has(campo)) {
 
-    barraProgresso.style.width =
-        `${porcentagem}%`;
+            elemento.classList.add("etapa-concluida");
 
+        } else if (index === indiceAtual) {
 
-    numeroProgresso.textContent =
-        `${porcentagem}%`;
+            elemento.classList.add("etapa-atual");
 
+        }
 
-    /*
-     * Atualiza visualmente cada etapa.
-     */
+    });
 
-    document
-        .querySelectorAll(".etapa")
-        .forEach((elemento, index) => {
-
-            elemento.classList.remove(
-                "etapa-atual",
-                "etapa-concluida"
-            );
-
-
-            if (index < indiceAtual) {
-
-                elemento.classList.add(
-                    "etapa-concluida"
-                );
-
-            }
-
-
-            else if (index === indiceAtual) {
-
-                elemento.classList.add(
-                    "etapa-atual"
-                );
-
-            }
-
-        });
-
-
-    /*
-     * Texto abaixo do progresso.
-     */
-
-    const nome =
-        nomesEtapas[proximoCampo];
-
+    // Atualiza a mensagem de orientação.
+    const nome = nomesEtapas[proximoCampo];
 
     if (nome) {
-
         mensagemProgresso.textContent =
             `Agora vamos falar sobre ${nome}.`;
-
     }
 
 }
+
 
 
 
@@ -580,16 +545,13 @@ form.addEventListener(
              * Atualiza o progresso.
              */
 
-            if (dados.proximo_campo) {
-
-                atualizarProgresso(
-                    dados.proximo_campo
-                );
-
-            }
+            atualizarProgresso(
+                dados.proximo_campo,
+                dados.campos_concluidos || []
+            );
 
             if (dados.curriculo_pronto === true) {
-
+                camposConcluidos = new Set(etapas);
                 finalizarProgresso();
 
             } else {

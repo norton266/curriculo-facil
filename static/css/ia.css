@@ -174,108 +174,86 @@ body {
 
 
 
-/* =========================================
-   MENSAGENS
-========================================= */
+
+/* MENSAGENS */
 
 .chat-messages {
     flex: 1;
-
-    padding: 25px;
-
+    padding: 28px;
     overflow-y: auto;
 
     display: flex;
-
     flex-direction: column;
+    gap: 20px;
 
-    gap: 18px;
+    scroll-behavior: smooth;
 }
-
 
 .mensagem {
     display: flex;
-
     align-items: flex-start;
-
-    gap: 8px;
+    gap: 10px;
 }
 
-
 .mensagem-avatar {
-    width: 32px;
-
-    height: 32px;
-
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
 
     border-radius: 50%;
+    background: #eaf0ff;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    background: #e8efff;
-
-    font-size: 16px;
+    font-size: 17px;
 }
 
-
 .mensagem-conteudo {
-    max-width: 70%;
+    max-width: 75%;
+    padding: 12px 16px;
 
-    padding: 13px 16px;
+    border-radius: 14px;
 
-    border-radius: 12px;
-
-    line-height: 1.5;
-
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.6;
 
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-
-
-/* =========================================
-   MENSAGEM DA IA
-========================================= */
-
-.mensagem-ia {
-    justify-content: flex-start;
+.mensagem-conteudo p {
+    margin: 0;
+    line-height: 1.6;
 }
 
+.mensagem-conteudo p + p {
+    margin-top: 9px;
+}
 
-.mensagem-ia
-.mensagem-conteudo {
-    background: #f0f2f5;
+/* MENSAGEM DA IA */
 
-    color: #222;
+.mensagem-ia .mensagem-conteudo {
+    background: #f1f5f9;
+    color: #1e293b;
 
     border-top-left-radius: 4px;
 }
 
-
-
-/* =========================================
-   MENSAGEM DO USUÁRIO
-========================================= */
+/* MENSAGEM DO USUÁRIO */
 
 .mensagem-usuario {
     justify-content: flex-end;
 }
 
-
-.mensagem-usuario
-.mensagem-conteudo {
+.mensagem-usuario .mensagem-conteudo {
     background: #2563eb;
-
     color: white;
 
     border-top-right-radius: 4px;
 }
+
 
 
 
@@ -633,7 +611,17 @@ body {
 
 
     .chat-messages {
-        padding: 15px;
+        flex: 1;
+
+        padding: 20px;
+
+        overflow-y: auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 12px;
     }
 
 
@@ -651,4 +639,178 @@ body {
         padding: 0 15px;
     }
 
+}
+
+
+/* ACABAMENTO GERAL */
+
+body {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+.app-header {
+    background: #ffffff;
+    color: #1e293b;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+    color: #2563eb;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.app-header p {
+    color: #64748b;
+}
+
+/* ÁREA PRINCIPAL */
+
+.main-container {
+    max-width: 1250px;
+    gap: 22px;
+}
+
+/* CHAT */
+
+.chat-container {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* CABEÇALHO DO CHAT */
+
+.chat-header {
+    padding: 18px 22px;
+    background: #ffffff;
+}
+
+.chat-header span {
+    color: #64748b;
+}
+
+/* CAMPO DE TEXTO */
+
+.chat-input {
+    padding: 16px 20px;
+    background: #ffffff;
+}
+
+.chat-input input {
+    border-radius: 10px;
+    border-color: #dbe1ea;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-input button {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* PAINEL DE PROGRESSO */
+
+.progresso-container {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.etapa {
+    padding: 12px 9px;
+}
+
+.etapa-atual {
+    background: #eff6ff;
+}
+
+.etapa-concluida {
+    background: #f0fdf4;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+        margin: 15px auto;
+    }
+
+    .chat-container {
+        height: 70vh;
+        min-height: 450px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .chat-messages {
+        padding: 16px;
+    }
+
+    .mensagem-conteudo {
+        max-width: 88%;
+    }
+
+    .progresso-container {
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================
+   AÇÃO DE GERAÇÃO DO CURRÍCULO
+========================================= */
+
+.acao-curriculo {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+#btn-gerar-curriculo {
+    width: 100%;
+    padding: 14px 12px;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #16a34a;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+#btn-gerar-curriculo:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+#btn-gerar-curriculo:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.acao-curriculo p {
+    margin: 9px 0 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
 }

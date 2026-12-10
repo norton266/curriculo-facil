@@ -72,15 +72,8 @@
                     </div>
 
                     <div>
-
-                        <h2>
-                            Assistente
-                        </h2>
-
-                        <span>
-                            Vamos criar seu currículo
-                        </span>
-
+                        <h2>Assistente</h2>
+                        <span>Seu assistente para criação de currículos</span>
                     </div>
 
                 </div>
@@ -92,6 +85,8 @@
                 <div
                     id="chat"
                     class="chat-messages"
+                    aria-live="polite"
+                    aria-label="Conversa com o assistente"
                 >
 
                     <div class="mensagem mensagem-ia">
@@ -102,17 +97,9 @@
 
                         <div class="mensagem-conteudo">
 
-                            Olá! 👋
-
-                            <br>
-                            <br>
-
-                            Vou ajudar você a criar seu currículo.
-
-                            <br>
-                            <br>
-
-                            Podemos começar pelo seu nome?
+                            <p>Olá! 👋</p>
+                            <p>Vou ajudar você a criar seu currículo.</p>
+                            <p>Podemos começar pelo seu nome?</p>
 
                         </div>
 
@@ -133,8 +120,9 @@
                         type="text"
                         id="mensagem"
                         name="mensagem"
-                        placeholder="Digite sua mensagem..."
+                        placeholder="Escreva sua resposta..."
                         autocomplete="off"
+                        aria-label="Sua mensagem"
                     >
 
                     <button
@@ -146,13 +134,7 @@
 
                 </form>
 
-                <button
-                    id="btn-gerar-curriculo"
-                    type="button"
-                    style="display: none;"
-                >
-                    Gerar meu currículo em PDF
-                </button>
+                
 
 
             </section>
@@ -405,7 +387,24 @@
 
                 </div>
 
+                <!-- AÇÃO DE GERAÇÃO DO CURRÍCULO -->
 
+                <div class="acao-curriculo">
+
+                    <button
+                        id="btn-gerar-curriculo"
+                        type="button"
+                        style="display: none;"
+                    >
+                        <span>📄</span>
+                        Gerar meu currículo em PDF
+                    </button>
+
+                    <p>
+                        Seu currículo estará disponível para download em PDF.
+                    </p>
+
+                </div>
 
                 <!-- RODAPÉ DO PAINEL -->
 
